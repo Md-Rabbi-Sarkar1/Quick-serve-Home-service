@@ -1,11 +1,13 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
-
+import AOS from 'aos';
+import 'aos/dist/aos.css'; 
+AOS.init();
 export default function Singleservice({service}) {
 const {_id,serviceImage,serviceName,serviceDescription,serviceProviderImage,serviceProviderName,servicePrice} = service;
 console.log(service)
   return (
-    <div className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
+    <div data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
   <figure>
     <img
       src={serviceImage}
