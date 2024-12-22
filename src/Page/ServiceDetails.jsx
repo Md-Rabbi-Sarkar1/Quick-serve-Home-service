@@ -1,0 +1,26 @@
+import React from 'react'
+import { useLoaderData } from 'react-router-dom'
+
+export default function ServiceDetails() {
+    const {_id,serviceImage,serviceName,serviceDescription,serviceProviderImage,serviceProviderName,servicePrice} = useLoaderData()
+
+  return (
+    <div className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
+  <figure>
+    <img
+      src={serviceImage}
+      alt="Shoes" />
+  </figure>
+  <div className="card-body">
+    <h2 className="card-title">Service Name: {serviceName}</h2>
+    <p>{serviceDescription}</p>
+    <p>{servicePrice}</p>
+    <img src={serviceProviderImage} alt="" />
+    <p>{serviceProviderName}</p>
+    <div className="card-actions justify-end">
+      <button className="btn btn-primary">Buy Now</button>
+    </div>
+  </div>
+</div>
+  )
+}

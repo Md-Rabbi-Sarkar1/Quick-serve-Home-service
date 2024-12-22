@@ -11,6 +11,7 @@ import Bookedservice from '../Page/Bookedservice'
 import Servicetodo from '../Page/Servicetodo'
 import PrivateRoute from '../Privaterouter/PrivateRoute'
 import Allservices from '../Page/Allservices'
+import ServiceDetails from '../Page/ServiceDetails'
 
 const router = createBrowserRouter([
     {
@@ -32,8 +33,13 @@ const router = createBrowserRouter([
            },
            {
             path:'/allservices',
-            element:<Allservices></Allservices>
-            
+            element:<Allservices></Allservices>,
+            loader:() => fetch('http://localhost:3000/services')
+           },
+           {
+            path:'/services/:id',
+            element:<ServiceDetails></ServiceDetails>,
+            loader:({params})=>fetch(`http://localhost:3000/services/${params.id}`)
            },
            {
             path:'/addservice',
