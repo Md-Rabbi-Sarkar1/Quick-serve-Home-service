@@ -36,9 +36,22 @@ export default function Nav() {
             tabIndex={0}
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow text-black">
             <li><Link to='/'><a>Home</a></Link></li>
-            {/* <li><Link to='/allmovies'><a>All movies</a></Link></li>
-            <li><Link to='/blogs'><a>Blog</a></Link></li>
-            <li><Link to='/newses'><a>News</a></Link></li> */}
+            <li><Link to='/allservices'><a>Services</a></Link></li>
+            <li>
+              <a>Dashboard</a>
+              <ul className="p-2">
+              <Link to='/addservice'> <li><a>Add Service</a></li></Link>
+                <Link to='manageservice'> <li>Manage Services</li></Link>
+                <Link to='bookedservice'>  <li><a>Booked-Service</a></li></Link>
+                <Link to='servicetodo'><li><a>Service-TO-DO</a></li> </Link>
+
+
+
+
+              </ul>
+            </li>
+
+
 
 
           </ul>
@@ -48,16 +61,27 @@ export default function Nav() {
       <div className="navbar-center hidden lg:flex text-black">
         <ul className="menu menu-horizontal px-1">
           <li><Link to='/'><a>Home</a></Link></li>
-          {/* <li><Link to='/allmovies'><a>All movies</a></Link></li>
-          <li><Link to='/blogs'><a>Blog</a></Link></li>
-          <li><Link to='/newses'><a>News</a></Link></li> */}
+          <li><Link to='/allservices'><a>Services</a></Link></li>
+          <li>
+            <details>
+              <summary>Dashboard</summary>
+              <ul className="p-2">
+              <Link to='/addservice'> <li><a>Add Service</a></li></Link>
+                <Link to='manageservice'> <li>Manage Services</li></Link>
+                <Link to='bookedservice'>  <li><a>Booked-Service</a></li></Link>
+                <Link to='servicetodo'><li><a>Service-TO-DO</a></li> </Link>
+
+              </ul>
+            </details>
+          </li>
+
 
 
         </ul>
       </div>
 
       <div className="navbar-end">
-      {/* <NavLink to='/addmovie' className='btn mr-2'>Add Movie</NavLink> <NavLink to={`/favorite/${user.email}`} className='btn mr-2'>MY fevetaite</NavLink> */}
+
         {user ? <> <a onClick={handleLogOut} className="btn">LogOut</a></> : <><Link to='login'><a className="btn mr-2">Login</a></Link></>}
         <div className='relative group ml-2'><img className='w-10 rounded-xl' src={user?.photoURL} alt="" />
           <div
