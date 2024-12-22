@@ -12,6 +12,7 @@ import Servicetodo from '../Page/Servicetodo'
 import PrivateRoute from '../Privaterouter/PrivateRoute'
 import Allservices from '../Page/Allservices'
 import ServiceDetails from '../Page/ServiceDetails'
+import Popularservice from '../Component/Popularservice'
 
 const router = createBrowserRouter([
     {
@@ -30,6 +31,11 @@ const router = createBrowserRouter([
            {
             path:'/register',
             element:<Register></Register>
+           },
+           {
+            path:'/populerservice',
+            element:<Popularservice></Popularservice>,
+            loader:()=> fetch('http://localhost:3000/populerservice')
            },
            {
             path:'/allservices',

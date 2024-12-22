@@ -1,6 +1,6 @@
 import React, { useContext } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-
+import icon from '../assets/icon1.png'
 import { Result } from 'postcss';
 import { AuthContext } from '../Provider/AuthProvider';
 
@@ -37,7 +37,7 @@ export default function Nav() {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow text-black">
             <li><Link to='/'>Home</Link></li>
             <li><Link to='/allservices'>Services</Link></li>
-            <li>
+            {user?<li>
               <button>Dashboard</button>
               <ul className="p-2">
                 <Link to='/addservice'> <li>Add Service</li></Link>
@@ -49,20 +49,22 @@ export default function Nav() {
 
 
               </ul>
-            </li>
+            </li>:''}
 
 
 
 
           </ul>
         </div>
+        <img src={icon} alt="" />
         <button className="btn btn-ghost text-xl text-black"><Link to='/'>Quickserve</Link></button>
       </div>
       <div className="navbar-center hidden lg:flex text-black">
         <ul className="menu menu-horizontal px-1">
+        
           <li><Link to='/'>Home</Link></li>
           <li><Link to='/allservices'>Services</Link></li>
-          <li>
+          {user?<li>
             <details>
               <summary>Dashboard</summary>
               <ul className="p-2">
@@ -73,7 +75,7 @@ export default function Nav() {
 
               </ul>
             </details>
-          </li>
+          </li>:''}
 
 
 

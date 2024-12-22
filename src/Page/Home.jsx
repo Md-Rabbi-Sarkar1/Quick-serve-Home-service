@@ -1,7 +1,12 @@
 import React from 'react'
+import Popularservice from '../Component/Popularservice'
+import Bannar from '../Component/Bannar'
 
 export default function Home() {
   return (
-    <div>Home</div>
+    <div>
+      <Bannar></Bannar>
+      <Popularservice></Popularservice>
+    </div>
   )
 }
