@@ -6,7 +6,7 @@ import { AuthContext } from '../Provider/AuthProvider';
 
 
 export default function Nav() {
-  const { user, logoutaccount } = useContext(AuthContext);
+  const { user, logoutaccount } = useContext(AuthContext)
 
 
   const handleLogOut = () => {
@@ -35,15 +35,15 @@ export default function Nav() {
           <ul
             tabIndex={0}
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow text-black">
-            <li><Link to='/'><a>Home</a></Link></li>
-            <li><Link to='/allservices'><a>Services</a></Link></li>
+            <li><Link to='/'>Home</Link></li>
+            <li><Link to='/allservices'>Services</Link></li>
             <li>
-              <a>Dashboard</a>
+              <button>Dashboard</button>
               <ul className="p-2">
-              <Link to='/addservice'> <li><a>Add Service</a></li></Link>
-                <Link to='manageservice'> <li>Manage Services</li></Link>
-                <Link to='bookedservice'>  <li><a>Booked-Service</a></li></Link>
-                <Link to='servicetodo'><li><a>Service-TO-DO</a></li> </Link>
+                <Link to='/addservice'> <li>Add Service</li></Link>
+                <Link to='manageservice'><li>Manage Services</li></Link>
+                <Link to='bookedservice'>  <li>Booked-Service</li></Link>
+                <Link to='servicetodo'><li>Service-TO-DO</li> </Link>
 
 
 
@@ -56,20 +56,20 @@ export default function Nav() {
 
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl text-black"><Link to='/'>Quickserve</Link></a>
+        <button className="btn btn-ghost text-xl text-black"><Link to='/'>Quickserve</Link></button>
       </div>
       <div className="navbar-center hidden lg:flex text-black">
         <ul className="menu menu-horizontal px-1">
-          <li><Link to='/'><a>Home</a></Link></li>
-          <li><Link to='/allservices'><a>Services</a></Link></li>
+          <li><Link to='/'>Home</Link></li>
+          <li><Link to='/allservices'>Services</Link></li>
           <li>
             <details>
               <summary>Dashboard</summary>
               <ul className="p-2">
-              <Link to='/addservice'> <li><a>Add Service</a></li></Link>
+                <Link to='/addservice'> <li>Add Service</li></Link>
                 <Link to='manageservice'> <li>Manage Services</li></Link>
-                <Link to='bookedservice'>  <li><a>Booked-Service</a></li></Link>
-                <Link to='servicetodo'><li><a>Service-TO-DO</a></li> </Link>
+                <Link to='bookedservice'>  <li>Booked-Service</li></Link>
+                <Link to='servicetodo'><li>Service-TO-DO</li> </Link>
 
               </ul>
             </details>
@@ -82,7 +82,7 @@ export default function Nav() {
 
       <div className="navbar-end">
 
-        {user ? <> <a onClick={handleLogOut} className="btn">LogOut</a></> : <><Link to='login'><a className="btn mr-2">Login</a></Link></>}
+        {user ? <> <button onClick={handleLogOut} className="btn">LogOut</button></> : <><Link to='login'><button className="btn mr-2">Login</button></Link></>}
         <div className='relative group ml-2'><img className='w-10 rounded-xl' src={user?.photoURL} alt="" />
           <div
             class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full 

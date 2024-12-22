@@ -18,7 +18,7 @@ console.log(service)
     <img src={serviceProviderImage} alt="" />
     <p>{serviceProviderName}</p>
     <div className="card-actions justify-end">
-      <Link to={`/services/${_id}`}><button className="btn btn-primary">Buy Now</button></Link>
+      <Link to={`/services/${_id}`}><button className="btn btn-primary">Details</button></Link>
     </div>
   </div>
 </div>
