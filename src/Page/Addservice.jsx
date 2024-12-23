@@ -26,6 +26,7 @@ export default function Addservice() {
    }
    axios.post('http://localhost:3000/addservices',(data))
    .then(res=>console.log(res.data))
+   
   }
   return (
     <div className="hero bg-base-200 min-h-screen">

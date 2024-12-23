@@ -3,7 +3,9 @@ import Popularservice from '../Component/Popularservice'
 import Bannar from '../Component/Bannar'
 import Blogs from '../Component/Blogs'
 import Events from '../Component/Events'
-
+import AOS from 'aos';
+import 'aos/dist/aos.css'; 
+AOS.init();
 export default function Home() {
   const [theme, setTheme] = useState("light")
   useEffect(() => {

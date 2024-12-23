@@ -13,6 +13,8 @@ import PrivateRoute from '../Privaterouter/PrivateRoute'
 import Allservices from '../Page/Allservices'
 import ServiceDetails from '../Page/ServiceDetails'
 import Popularservice from '../Component/Popularservice'
+import Updateservice from '../Page/Updateservice'
+import Afterbook from '../Page/Afterbook'
 
 
 const router = createBrowserRouter([
@@ -47,7 +49,7 @@ const router = createBrowserRouter([
            },
            {
             path:'/services/:id',
-            element:<ServiceDetails></ServiceDetails>,
+            element:<PrivateRoute><ServiceDetails></ServiceDetails></PrivateRoute>,
             loader:({params})=>fetch(`http://localhost:3000/services/${params.id}`)
            },
            {
@@ -59,12 +61,24 @@ const router = createBrowserRouter([
             element:<PrivateRoute><Manageservice></Manageservice></PrivateRoute>
            },
            {
-            path:'/bookedservice',
-            element:<PrivateRoute><Bookedservice></Bookedservice></PrivateRoute>
+            path:'/updateservice/:id',
+            element:<PrivateRoute><Updateservice></Updateservice></PrivateRoute>,
+            loader:({params})=>fetch(`http://localhost:3000/services/${params.id}`)
            },
            {
-            path:'/servicetodo',
-            element:<PrivateRoute><Servicetodo></Servicetodo></PrivateRoute>
+            path:'afterbook/:id',
+            element:<PrivateRoute><Afterbook></Afterbook></PrivateRoute>,
+            loader:({params})=>fetch(`http://localhost:3000/services/${params.id}`)
+           },
+           {
+            path:'/bookedservice/:email',
+            element:<PrivateRoute><Bookedservice></Bookedservice></PrivateRoute>,
+            loader:({params})=>fetch(`http://localhost:3000/bookedservices/${params.email}`)
+           },
+           {
+            path:'/todoservice/:email',
+            element:<PrivateRoute><Servicetodo></Servicetodo></PrivateRoute>,
+            loader:({params})=>fetch(`http://localhost:3000/todoservice/${params.email}`)
            },
         ]
     }

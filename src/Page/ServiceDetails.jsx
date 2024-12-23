@@ -1,5 +1,5 @@
 import React from 'react'
-import { useLoaderData } from 'react-router-dom'
+import { Link, useLoaderData } from 'react-router-dom'
 
 export default function ServiceDetails() {
     const {_id,serviceImage,serviceName,serviceDescription,serviceProviderImage,serviceProviderName,servicePrice} = useLoaderData()
@@ -18,7 +18,7 @@ export default function ServiceDetails() {
     <img src={serviceProviderImage} alt="" />
     <p>{serviceProviderName}</p>
     <div className="card-actions justify-end">
-      <button className="btn btn-primary">Book Now</button>
+      <Link to={`/afterbook/${_id}`}><button className="btn btn-primary">Book Now</button></Link>
     </div>
   </div>
 </div>
