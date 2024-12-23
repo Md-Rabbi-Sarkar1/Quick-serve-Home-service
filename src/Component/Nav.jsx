@@ -71,7 +71,7 @@ export default function Nav() {
                 <Link to='/addservice'> <li>Add Service</li></Link>
                 <Link to='manageservice'> <li>Manage Services</li></Link>
                 <Link to={`/bookedservice/${user.email}`}> <li>Booked-Service</li></Link>
-                <Link to='servicetodo'><li>Service-TO-DO</li> </Link>
+                <Link to={`/todoservice/${user.email}`}><li>Service-TO-DO</li> </Link>
 
               </ul>
             </details>

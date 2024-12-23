@@ -1,9 +1,18 @@
+import axios from 'axios'
 import React from 'react'
 import { useLoaderData } from 'react-router-dom'
 
 export default function Servicetodo() {
   const services = useLoaderData()
   console.log(services)
+  const handleStatus =(e,id)=>{
+    console.log(e.target.value,id)
+    const data= {
+      serviceStatus: e.target.value
+    }
+    axios.patch(`http://localhost:3000/todoservice/${id}`,(data))
+    .then(res=>console.log(res.data))
+  }
   return (
     <div>
       {services.map((s,index)=>    <div key={index}  data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
@@ -19,6 +28,13 @@ export default function Servicetodo() {
     <img src={s.serviceProviderImage} alt="" />
     <p>{s.serviceProviderName}</p>
     <div className="card-actions justify-end">
+    <select onChange={(e)=>handleStatus(e,s._id)} defaultValue={s.serviceStatus || "Change Status"} className="select select-bordered select-lg w-full max-w-xs">
+  
+  <option disabled >Change Status</option>
+  <option>Pending</option>
+  <option>Working</option>
+  <option>Completed</option>
+</select>
     </div>
   </div>
 </div>)}
