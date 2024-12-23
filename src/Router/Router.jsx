@@ -14,15 +14,18 @@ import Allservices from '../Page/Allservices'
 import ServiceDetails from '../Page/ServiceDetails'
 import Popularservice from '../Component/Popularservice'
 
+
 const router = createBrowserRouter([
     {
         path:'/',
         element:<Layout></Layout>,
+        title:"this is home",
         errorElement:<Error></Error>,
         children:[
            {
             path:'/',
             element:<Home></Home>,
+            title:"my home page"
            },
            {
             path:'/login',

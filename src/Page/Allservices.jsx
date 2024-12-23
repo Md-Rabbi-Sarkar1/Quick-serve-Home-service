@@ -9,7 +9,7 @@ export default function Allservices() {
     const [filterservices,setfilterservices] = useState(services)
     const [searchTerm, setSearchTerm] = useState("");
     useEffect(() => {
-      const results = servicess.filter((s) => s?.serviceName.toLowerCase()?.includes(searchTerm?.toLowerCase())
+      const results = servicess.filter((s) => s?.serviceName?.toLowerCase()?.includes(searchTerm?.toLowerCase())
       );
       setfilterservices(results)
     }, [searchTerm, servicess])

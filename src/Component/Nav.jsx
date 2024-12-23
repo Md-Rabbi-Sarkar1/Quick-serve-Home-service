@@ -87,7 +87,7 @@ export default function Nav() {
         {user ? <> <button onClick={handleLogOut} className="btn">LogOut</button></> : <><Link to='login'><button className="btn mr-2">Login</button></Link></>}
         <div className='relative group ml-2'><img className='w-10 rounded-xl' src={user?.photoURL} alt="" />
           <div
-            class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full 
+            className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full 
             bg-gray-800 text-white text-sm py-1 px-2 rounded opacity-0 
             group-hover:opacity-100 transition-opacity duration-300">
             {user?.displayName}
