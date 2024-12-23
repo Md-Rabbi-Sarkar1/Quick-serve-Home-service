@@ -1,10 +1,15 @@
 import React from 'react'
 import { useLoaderData } from 'react-router-dom'
-
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 export default function Bookedservice() {
   const services= useLoaderData()
   console.log(services)
   return (
+        <HelmetProvider>
+          <Helmet>
+            <title>Booked service</title>
+            <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+          </Helmet>
     <div>
       {services.map((s,index)=>    <div key={index}  data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
   <figure>
@@ -22,6 +27,6 @@ export default function Bookedservice() {
     </div>
   </div>
 </div>)}
-    </div>
+    </div></HelmetProvider>
   )
 }

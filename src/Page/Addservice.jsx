@@ -1,7 +1,7 @@
 import React, { useContext } from 'react'
 import { AuthContext } from '../Provider/AuthProvider';
 import axios from 'axios';
-
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 export default function Addservice() {
   const { user } = useContext(AuthContext)
   console.log(user)
@@ -26,9 +26,15 @@ export default function Addservice() {
    }
    axios.post('http://localhost:3000/addservices',(data))
    .then(res=>console.log(res.data))
-   
+
   }
   return (
+<HelmetProvider>
+      <Helmet>
+        <title>add service</title>
+        <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+      </Helmet>
+    
     <div className="hero bg-base-200 min-h-screen">
       <div className="hero-content flex-col ">
         <div className="text-center lg:text-left">
@@ -75,6 +81,6 @@ export default function Addservice() {
           </form>
         </div>
       </div>
-    </div>
+    </div></HelmetProvider>
   )
 }

@@ -4,7 +4,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { AuthContext } from '../Provider/AuthProvider';
 // import { AuthContext } from '../provider/AuthProvider';
-
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 export default function Login() {
   const {signinwithemail,user,SetLoading,signinwithgoogle} =useContext(AuthContext);
   const Navigate = useNavigate()
@@ -39,6 +39,11 @@ toast(error.message)
     
 }
   return (
+    <HelmetProvider>
+          <Helmet>
+            <title>Login page</title>
+            <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+          </Helmet>
     <div className="hero bg-base-200 min-h-screen">
       <ToastContainer />
     <div className="hero-content flex-col ">
@@ -76,6 +81,6 @@ toast(error.message)
         </form>
       </div>
     </div>
-  </div>
+  </div></HelmetProvider>
   )
 }

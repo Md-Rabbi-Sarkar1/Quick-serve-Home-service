@@ -1,10 +1,15 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom';
-
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 export default function Singleservice({service}) {
 const {_id,serviceImage,serviceName,serviceDescription,serviceProviderImage,serviceProviderName,servicePrice} = service;
 // console.log(service)
   return (
+    <HelmetProvider>
+          <Helmet>
+            <title>Single service</title>
+            <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+          </Helmet>
     <div data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
   <figure>
     <img
@@ -21,6 +26,6 @@ const {_id,serviceImage,serviceName,serviceDescription,serviceProviderImage,serv
       <Link to={`/services/${_id}`}><button className="btn btn-primary">Details</button></Link>
     </div>
   </div>
-</div>
+</div></HelmetProvider>
   )
 }

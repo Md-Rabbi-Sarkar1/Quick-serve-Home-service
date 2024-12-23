@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import { useLoaderData, useNavigate } from 'react-router-dom'
 import { AuthContext } from '../Provider/AuthProvider';
 import axios from 'axios';
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 
 export default function Updateservice() {
     const {_id,serviceName,serviceImage,serviceLocation,servicePrice,serviceDescription} = useLoaderData();
@@ -30,6 +31,11 @@ const handleupdate=(e)=>{
   
 }
   return (
+     <HelmetProvider>
+          <Helmet>
+            <title>Updateservice</title>
+            <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+          </Helmet>
     <div className="hero bg-base-200 min-h-screen mt-10">
     <div className="hero-content flex-col ">
       <div className="text-center lg:text-left">
@@ -76,6 +82,6 @@ const handleupdate=(e)=>{
         </form>
       </div>
     </div>
-  </div>
+  </div></HelmetProvider>
   )
 }

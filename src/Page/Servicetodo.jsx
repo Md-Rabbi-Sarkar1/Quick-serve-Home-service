@@ -1,7 +1,7 @@
 import axios from 'axios'
 import React from 'react'
 import { useLoaderData } from 'react-router-dom'
-
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 export default function Servicetodo() {
   const services = useLoaderData()
   console.log(services)
@@ -14,6 +14,11 @@ export default function Servicetodo() {
     .then(res=>console.log(res.data))
   }
   return (
+    <HelmetProvider>
+          <Helmet>
+            <title>Todo service</title>
+            <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+          </Helmet>
     <div>
       {services.map((s,index)=>    <div key={index}  data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
   <figure>
@@ -38,6 +43,6 @@ export default function Servicetodo() {
     </div>
   </div>
 </div>)}
-    </div>
+    </div></HelmetProvider>
   )
 }

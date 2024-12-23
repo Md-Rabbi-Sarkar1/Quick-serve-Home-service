@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useLoaderData } from 'react-router-dom'
 import Singleservice from './Singleservice';
-
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 export default function Allservices() {
     const services = useLoaderData();
     // console.log(services)
@@ -14,6 +14,11 @@ export default function Allservices() {
       setfilterservices(results)
     }, [searchTerm, servicess])
   return (
+    <HelmetProvider>
+          <Helmet>
+            <title>all service</title>
+            <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+          </Helmet>
     <div className='grid grid-cols-1'>
             <div className='mx-auto text-center my-8 space-x-3 '>
         <input
@@ -31,7 +36,7 @@ export default function Allservices() {
           <p>No movies found.</p>
         )
       }
-        {}
-    </div>
+        
+    </div></HelmetProvider>
   )
 }

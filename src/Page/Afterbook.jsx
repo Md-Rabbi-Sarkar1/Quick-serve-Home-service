@@ -2,7 +2,7 @@ import React, { useContext } from 'react'
 import { AuthContext } from '../Provider/AuthProvider'
 import { useLoaderData } from 'react-router-dom'
 import axios from 'axios'
-
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 export default function Afterbook() {
     const { user } = useContext(AuthContext)
     const { _id, serviceName, serviceImage, servicePrice, serviceProviderName, serviceProviderEmail } = useLoaderData()
@@ -37,6 +37,11 @@ export default function Afterbook() {
    .then(res=>console.log(res.data))
     }
     return (
+        <HelmetProvider>
+              <Helmet>
+                <title>After booked</title>
+                <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+              </Helmet>
         <div className="hero bg-base-200 min-h-screen mt-10">
             <div className="hero-content flex-col ">
                 <div className="text-center lg:text-left">
@@ -113,6 +118,6 @@ export default function Afterbook() {
                     </form>
                 </div>
             </div>
-        </div>
+        </div></HelmetProvider>
     )
 }

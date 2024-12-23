@@ -2,7 +2,7 @@ import axios from 'axios'
 import React, { useContext, useEffect, useState } from 'react'
 import { AuthContext } from '../Provider/AuthProvider'
 import { Link } from 'react-router-dom'
-
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 export default function Manageservice() {
   const [services, setservicess] =useState([])
 const {user} = useContext(AuthContext)
@@ -24,6 +24,11 @@ axios.delete(`http://localhost:3000/services/${id}`)
   })
 }
   return (
+        <HelmetProvider>
+          <Helmet>
+            <title>Manage service</title>
+            <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+          </Helmet>
     <div>
      {services.map((s,index)=>    <div key={index}  data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
   <figure>
@@ -43,6 +48,6 @@ axios.delete(`http://localhost:3000/services/${id}`)
     </div>
   </div>
 </div>)}
-    </div>
+    </div></HelmetProvider>
   )
 }

@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { toast, ToastContainer } from 'react-toastify';
 import { AuthContext } from '../Provider/AuthProvider';
 // import { AuthContext } from '../provider/AuthProvider';
-
+import { Helmet, HelmetProvider } from 'react-helmet-async'
 
 export default function Register() {
    const navigat = useNavigate()
@@ -41,6 +41,11 @@ const handlesubmit =(e)=>{
       
   }
   return (
+        <HelmetProvider>
+          <Helmet>
+            <title>Register</title>
+            <meta name='description' content='Beginner friendly page for learning React Helmet.' />
+          </Helmet>
     <div  className="hero bg-base-200 min-h-screen">
     <div className="hero-content flex-col ">
       <div className="text-center lg:text-left">
@@ -89,6 +94,6 @@ const handlesubmit =(e)=>{
         </form>
       </div>
     </div>
-  </div>
+  </div></HelmetProvider>
   )
 }
