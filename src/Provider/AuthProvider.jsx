@@ -2,6 +2,7 @@
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 import React, { createContext, useEffect, useState } from 'react'
 import { auth } from '../firebase.init';
+import axios from 'axios';
 export const AuthContext = createContext(null)
 const provider = new GoogleAuthProvider();
 export default function AuthProvider({ children }) {
@@ -30,7 +31,13 @@ export default function AuthProvider({ children }) {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, currentUser => {
       setloading(true)
-      setUser(currentUser)
+       setUser(currentUser)
+      if(currentUser?.email){
+        const user= {email:currentUser.email}
+        axios.post('http://localhost:3000/jwt',user,{withCredentials:true})
+        .then(res=>console.log(res.data))
+      }
+     
       setloading(false)
     })
     return () => {

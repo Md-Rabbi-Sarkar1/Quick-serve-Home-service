@@ -20,7 +20,7 @@ const handlesubmit =(e)=>{
      Navigate('/')
   })
   .catch(error=>{
-    toast(error.message)
+    // toast(error.message)
 
   })  
 
@@ -32,7 +32,7 @@ const signGoogle =()=>{
     Navigate('/')
   })
   .catch(error=>{
-toast(error.message)
+// toast(error.message)
   })
 
  
