@@ -71,9 +71,9 @@ const router = createBrowserRouter([
             loader:({params})=>fetch(`http://localhost:3000/services/${params.id}`)
            },
            {
-            path:'/bookedservice/:email',
+            path:'/bookedservice',
             element:<PrivateRoute><Bookedservice></Bookedservice></PrivateRoute>,
-            loader:({params})=>fetch(`http://localhost:3000/bookedservices/${params.email}`)
+            
            },
            {
             path:'/todoservice/:email',

@@ -1,9 +1,20 @@
-import React from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { useLoaderData } from 'react-router-dom'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
+import axios from 'axios'
+import { AuthContext } from '../Provider/AuthProvider'
+import useAxios from '../Hooks/useAxios'
 export default function Bookedservice() {
-  const services= useLoaderData()
-  console.log(services)
+  const [services,setservices] =useState([])
+  const {user} = useContext(AuthContext)
+  const axiosSequre  = useAxios();
+  useEffect(()=>{
+    axiosSequre.get(`/bookedservices/${user.email}`,{withCredentials:true})
+  .then(res=>setservices(res.data))  
+    console.log(services)
+  },[user.email])
+
+
   return (
         <HelmetProvider>
           <Helmet>
