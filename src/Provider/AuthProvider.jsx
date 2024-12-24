@@ -30,15 +30,25 @@ export default function AuthProvider({ children }) {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, currentUser => {
-      setloading(true)
+      
        setUser(currentUser)
       if(currentUser?.email){
         const user= {email:currentUser.email}
         axios.post('http://localhost:3000/jwt',user,{withCredentials:true})
-        .then(res=>console.log(res.data))
+        .then(res=>{
+          console.log(res.data)
+          setloading(false)
+        })
       }
      
-      setloading(false)
+      else{
+        axios.post('http://localhost:3000/logout',{},{withCredentials:true})
+        .then(res=>{
+          console.log(res.data)
+           setloading(false)
+        })
+      }
+     
     })
     return () => {
       unsubscribe();
