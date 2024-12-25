@@ -3,11 +3,16 @@ import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged,
 import React, { createContext, useEffect, useState } from 'react'
 import { auth } from '../firebase.init';
 import axios from 'axios';
+
 export const AuthContext = createContext(null)
+
 const provider = new GoogleAuthProvider();
+
 export default function AuthProvider({ children }) {
+
   const [loading, setloading] = useState(true)
   const [user, setUser] = useState(null)
+
   const createuserwithemail = (email, passowrd) => {
     setloading(true)
     return createUserWithEmailAndPassword(auth, email, passowrd)
@@ -30,30 +35,28 @@ export default function AuthProvider({ children }) {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, currentUser => {
-      
-       setUser(currentUser)
-      if(currentUser?.email){
-        const user= {email:currentUser.email}
-        axios.post('http://localhost:3000/jwt',user,{withCredentials:true})
-        .then(res=>{
-          console.log(res.data)
-          setloading(false)
-        })
+      setUser(currentUser)
+      if (currentUser?.email) {
+        const user = { email: currentUser.email }
+        axios.post('http://localhost:3000/jwt', user, { withCredentials: true })
+          .then(res => {
+            console.log(res.data)
+            setloading(false)
+          })
       }
-     
-      else{
-        axios.post('http://localhost:3000/logout',{},{withCredentials:true})
-        .then(res=>{
-          console.log(res.data)
-           setloading(false)
-        })
+      else {
+        axios.post('http://localhost:3000/logout', {}, { withCredentials: true })
+          .then(res => {
+            console.log(res.data)
+            setloading(false)
+          })
       }
-     
     })
     return () => {
       unsubscribe();
     }
   }, [])
+
   const authInfo = {
     user,
     loading,
@@ -62,7 +65,6 @@ export default function AuthProvider({ children }) {
     signinwithgoogle,
     logoutaccount
   }
-
   return (
     <AuthContext.Provider value={authInfo}>
       {children}

@@ -5,25 +5,25 @@ import { useNavigate } from 'react-router-dom'
 
 const axiosInstance = axios.create({
     baseURL: 'http://localhost:3000',
-    withCredentials:true
+    withCredentials: true
 })
 
 export default function useAxios() {
-    const {logoutaccount} = useContext(AuthContext)
+    const { logoutaccount } = useContext(AuthContext)
     const nevigate = useNavigate()
-    useEffect(()=>{
-        axiosInstance.interceptors.response.use(response=>{
+    useEffect(() => {
+        axiosInstance.interceptors.response.use(response => {
             return response
-        },error =>{
-            if(error.status===401 || error.status ===403){
+        }, error => {
+            if (error.status === 401 || error.status === 403) {
                 logoutaccount()
-                .then(()=>{
-                    console.log("logged out user")
-                    nevigate('/login')
-                })
-                .catch(error => console.log(error))
+                    .then(() => {
+                        console.log("logged out user")
+                        nevigate('/login')
+                    })
+                    .catch(error => console.log(error))
             }
         })
-    },[])
-  return   axiosInstance
+    }, [])
+    return axiosInstance
 }

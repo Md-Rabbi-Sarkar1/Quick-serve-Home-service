@@ -3,6 +3,7 @@ import { useLoaderData, useNavigate } from 'react-router-dom'
 import { AuthContext } from '../Provider/AuthProvider';
 import axios from 'axios';
 import { Helmet, HelmetProvider } from 'react-helmet-async'
+import Swal from 'sweetalert2';
 
 export default function Updateservice() {
     const {_id,serviceName,serviceImage,serviceLocation,servicePrice,serviceDescription} = useLoaderData();
@@ -26,6 +27,15 @@ const handleupdate=(e)=>{
    axios.put(`http://localhost:3000/services/${_id}`,(data))
    .then(res=>{
     console.log(res.data)
+    if(res.data. modifiedCount >0){
+            Swal.fire({
+                position: "top-end",
+                icon: "success",
+                title: "You successfully update",
+                showConfirmButton: false,
+                timer: 1500
+              });
+        }
     naviget('/manageservice')
    })
   

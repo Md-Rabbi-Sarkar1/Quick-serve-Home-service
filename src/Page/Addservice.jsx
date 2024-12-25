@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import { AuthContext } from '../Provider/AuthProvider';
 import axios from 'axios';
 import { Helmet, HelmetProvider } from 'react-helmet-async'
+import Swal from 'sweetalert2';
 export default function Addservice() {
   const { user } = useContext(AuthContext)
   console.log(user)
@@ -25,7 +26,18 @@ export default function Addservice() {
     serviceDescription
    }
    axios.post('http://localhost:3000/addservices',(data))
-   .then(res=>console.log(res.data))
+   .then(res=>{
+    console.log(res.data)
+    if(res.data.insertedId){
+            Swal.fire({
+                position: "top-end",
+                icon: "success",
+                title: "Your Successfully add service",
+                showConfirmButton: false,
+                timer: 1500
+              });
+        }
+   })
 
   }
   return (

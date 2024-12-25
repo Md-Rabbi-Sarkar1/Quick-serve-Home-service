@@ -1,14 +1,11 @@
 import React, { useContext } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import icon from '../assets/icon1.png'
-import { Result } from 'postcss';
 import { AuthContext } from '../Provider/AuthProvider';
 
 
 export default function Nav() {
   const { user, logoutaccount } = useContext(AuthContext)
-
-
   const handleLogOut = () => {
     logoutaccount()
       .then(result => console.log(result))
@@ -37,54 +34,39 @@ export default function Nav() {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow text-black">
             <li><Link to='/'>Home</Link></li>
             <li><Link to='/allservices'>Services</Link></li>
-            {user?<li>
+            {user ? <li>
               <button>Dashboard</button>
               <ul className="p-2">
-                <Link to='/addservice'> <li>Add Service</li></Link>
-                <Link to='manageservice'><li>Manage Services</li></Link>
-                <Link to={`/bookedservice`}> <li>Booked-Service</li></Link>
-                <Link to={`/todoservice/${user.email}`}><li>Service-TO-DO</li> </Link>
-
-
-
-
+                <li><Link to='/addservice'> Add Service</Link></li>
+                <li><Link to='manageservice'>Manage Services</Link></li>
+                <li><Link to={`/bookedservice`}>Booked-Service</Link></li>
+                <li> <Link to={`/todoservice/${user.email}`}>Service-TO-DO </Link></li>
               </ul>
-            </li>:''}
-
-
-
-
+            </li> : ''}
           </ul>
         </div>
         <img src={icon} alt="" />
         <button className="btn btn-ghost text-xl text-black"><Link to='/'>Quickserve</Link></button>
       </div>
-      <div className="navbar-center hidden lg:flex text-black">
+      <div className="navbar-center hidden  z-[1] lg:flex text-black">
         <ul className="menu menu-horizontal px-1">
-        
           <li><Link to='/'>Home</Link></li>
           <li><Link to='/allservices'>Services</Link></li>
-          {user?<li>
+          {user ? <li>
             <details>
               <summary>Dashboard</summary>
               <ul className="p-2">
-                <Link to='/addservice'> <li>Add Service</li></Link>
-                <Link to='manageservice'> <li>Manage Services</li></Link>
-                <Link to={`/bookedservice`}> <li>Booked-Service</li></Link>
-                <Link to={`/todoservice/${user.email}`}><li>Service-TO-DO</li> </Link>
-
+                <li>  <Link to='/addservice'>Add Service</Link></li>
+                <li> <Link to='manageservice'>Manage Services</Link></li>
+                <li> <Link to={`/bookedservice`}>Booked-Service</Link></li>
+                <li><Link to={`/todoservice/${user.email}`}>Service-TO-DO</Link></li>
               </ul>
             </details>
-          </li>:''}
-
-
-
+          </li> : ''}
         </ul>
       </div>
-
       <div className="navbar-end">
-
-        {user ? <> <button onClick={handleLogOut} className="btn">LogOut</button></> : <><Link to='login'><button className="btn mr-2">Login</button></Link></>}
+        {user ? <> <button onClick={handleLogOut} className="btn">LogOut</button></> : <><button className="btn mr-2"><Link to='login'>Login</Link></button></>}
         <div className='relative group ml-2'><img className='w-10 rounded-xl' src={user?.photoURL} alt="" />
           <div
             className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full 

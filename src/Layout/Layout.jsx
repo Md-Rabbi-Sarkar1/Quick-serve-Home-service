@@ -1,5 +1,4 @@
 import React from 'react'
-import Home from '../Page/Home'
 import { Outlet } from 'react-router-dom'
 import Nav from '../Component/Nav'
 import Foot from '../Component/Foot'

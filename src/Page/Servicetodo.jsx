@@ -2,6 +2,7 @@ import axios from 'axios'
 import React from 'react'
 import { useLoaderData } from 'react-router-dom'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
+import Swal from 'sweetalert2'
 export default function Servicetodo() {
   const services = useLoaderData()
   console.log(services)
@@ -11,7 +12,18 @@ export default function Servicetodo() {
       serviceStatus: e.target.value
     }
     axios.patch(`http://localhost:3000/todoservice/${id}`,(data))
-    .then(res=>console.log(res.data))
+    .then(res=>{
+      console.log(res.data)
+      if(res.data. modifiedCount >0){
+        Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "You successfully changes status",
+            showConfirmButton: false,
+            timer: 1500
+          });
+    }
+    })
   }
   return (
     <HelmetProvider>

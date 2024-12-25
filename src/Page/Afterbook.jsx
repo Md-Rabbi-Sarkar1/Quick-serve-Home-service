@@ -3,6 +3,7 @@ import { AuthContext } from '../Provider/AuthProvider'
 import { useLoaderData } from 'react-router-dom'
 import axios from 'axios'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
+import Swal from 'sweetalert2'
 export default function Afterbook() {
     const { user } = useContext(AuthContext)
     const { _id, serviceName, serviceImage, servicePrice, serviceProviderName, serviceProviderEmail } = useLoaderData()
@@ -34,7 +35,18 @@ export default function Afterbook() {
         }
         console.log(data)
         axios.post('http://localhost:3000/bookedservices',(data))
-   .then(res=>console.log(res.data))
+   .then(res=>{
+    console.log(res.data)
+    if(res.data.insertedId){
+        Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "Your work has been saved",
+            showConfirmButton: false,
+            timer: 1500
+          });
+    }
+   })
     }
     return (
         <HelmetProvider>

@@ -3,6 +3,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import { AuthContext } from '../Provider/AuthProvider'
 import { Link } from 'react-router-dom'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
+import Swal from 'sweetalert2'
 export default function Manageservice() {
   const [services, setservicess] =useState([])
 const {user} = useContext(AuthContext)
@@ -20,7 +21,15 @@ axios.delete(`http://localhost:3000/services/${id}`)
     console.log(res.data)
     const reamininingservice = services.filter(s=>s._id !==id);
     setservicess(reamininingservice)
-
+if(res.data.deletedCount >0){
+        Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "You successfully delete",
+            showConfirmButton: false,
+            timer: 1500
+          });
+    }
   })
 }
   return (
