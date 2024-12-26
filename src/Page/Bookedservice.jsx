@@ -24,16 +24,16 @@ export default function Bookedservice() {
       <div>
         {services.length > 0 ? <>{services?.map((s, index) => <div key={index} data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
           <figure>
-            <img
+            <img className='no-repeat'
               src={s.serviceImage}
               alt="Shoes" />
           </figure>
           <div className="card-body">
-            <img src={s.serviceImage} alt="" />
             <h2 className="card-title">Service Name: {s.serviceName}</h2>
             <p>Price: {s.servicePrice}</p>
             <img src={s.serviceProviderImage} alt="" />
             <p>{s.serviceProviderName}</p>
+            <p>Location: {s.serviceLocation}</p>
             <p>Status: {s.serviceStatus}</p>
           </div>
         </div>)}</> : <h1 className='text-center my-10'>You have no book which you added</h1>}

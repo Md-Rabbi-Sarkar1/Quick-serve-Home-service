@@ -13,12 +13,12 @@ export default function Home() {
         <title>Welcome to Home</title>
         <meta name='description' content='Beginner friendly page for learning React Helmet.' />
       </Helmet>
-      <div className='App'>
+      <div>
 
         <Bannar></Bannar>
         <Popularservice></Popularservice>
-        <Blogs></Blogs>
         <Events></Events>
+        <Blogs></Blogs>
       </div></HelmetProvider>
   )
 }

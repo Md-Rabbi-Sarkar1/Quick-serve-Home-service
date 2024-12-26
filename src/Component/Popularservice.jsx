@@ -11,11 +11,11 @@ const [populerservice, setpopulerservice] = useState([])
           .then(data => setpopulerservice(data))
       }, [])
   return (
-    <div>
+    <div className='flex flex-col items-center'>
         {
             populerservice.map(ps=><Singleservice key={ps._id} service={ps}></Singleservice>)
         }
-        <Link to='/allservices'><button className='btn mb-5'>See all service</button></Link>
+        <button className='btn mb-5 justify-center items-center'><Link to='/allservices'>See all service</Link></button>
     </div>
   )
 }

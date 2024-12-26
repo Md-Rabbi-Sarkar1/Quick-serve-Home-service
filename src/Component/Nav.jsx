@@ -77,7 +77,7 @@ export default function Nav() {
           </li> : ''}
         </ul>
       </div>
-      <div className="theme-toggle flex items-end">
+      <div className="theme-toggle flex items-end ml-5">
         <button onClick={toggleTheme}>
           {theme === "dark" ? "🌞" : "🌙"}
         </button>

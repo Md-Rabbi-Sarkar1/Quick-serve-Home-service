@@ -12,14 +12,14 @@ const {_id,serviceImage,serviceName,serviceDescription,serviceProviderImage,serv
           </Helmet>
     <div data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
   <figure>
-    <img
+    <img className='w-full'
       src={serviceImage}
       alt="Shoes" />
   </figure>
   <div className="card-body">
     <h2 className="card-title">Service Name: {serviceName}</h2>
     <p>{serviceDescription}</p>
-    <p>{servicePrice}</p>
+    <p>Price: {servicePrice}</p>
     <div className='flex items-center'><img className='w-10 mr-2 rounded-lg' src={serviceProviderImage} alt="" />
     <p>{serviceProviderName}</p></div>
     <p>Location: {serviceLocation}</p>

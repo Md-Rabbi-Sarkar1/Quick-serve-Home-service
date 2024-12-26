@@ -39,7 +39,6 @@ export default function Servicetodo() {
               alt="Shoes" />
           </figure>
           <div className="card-body">
-            <img src={s.serviceImage} alt="" />
             <h2 className="card-title">Service Name: {s.serviceName}</h2>
             <p>{s.servicePrice}</p>
             <img src={s.serviceProviderImage} alt="" />

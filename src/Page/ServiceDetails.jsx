@@ -19,7 +19,7 @@ export default function ServiceDetails() {
   <div className="card-body">
     <h2 className="card-title">Service Name: {serviceName}</h2>
     <p>{serviceDescription}</p>
-    <p>{servicePrice}</p>
+    <p>Price: {servicePrice}</p>
     <div className='flex items-center'><img className='w-10 mr-2 rounded-lg' src={serviceProviderImage} alt="" />
     <p>{serviceProviderName}</p></div>
     <p>Location: {serviceLocation}</p>
