@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 export default function Popularservice() {
 const [populerservice, setpopulerservice] = useState([])
     useEffect(() => {
-        fetch("http://localhost:3000/populerservice")
+        fetch("https://quick-serve-xi.vercel.app/populerservice")
           .then(res => res.json())
           .then(data => setpopulerservice(data))
       }, [])

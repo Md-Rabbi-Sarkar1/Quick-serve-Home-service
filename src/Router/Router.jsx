@@ -40,17 +40,17 @@ const router = createBrowserRouter([
             {
                 path: '/populerservice',
                 element: <Popularservice></Popularservice>,
-                loader: () => fetch('http://localhost:3000/populerservice')
+                loader: () => fetch('https://quick-serve-xi.vercel.app/populerservice')
             },
             {
                 path: '/allservices',
                 element: <Allservices></Allservices>,
-                loader: () => fetch('http://localhost:3000/services')
+                loader: () => fetch('https://quick-serve-xi.vercel.app/services')
             },
             {
                 path: '/services/:id',
                 element: <PrivateRoute><ServiceDetails></ServiceDetails></PrivateRoute>,
-                loader: ({ params }) => fetch(`http://localhost:3000/services/${params.id}`)
+                loader: ({ params }) => fetch(`https://quick-serve-xi.vercel.app/services/${params.id}`)
             },
             {
                 path: '/addservice',
@@ -63,12 +63,12 @@ const router = createBrowserRouter([
             {
                 path: '/updateservice/:id',
                 element: <PrivateRoute><Updateservice></Updateservice></PrivateRoute>,
-                loader: ({ params }) => fetch(`http://localhost:3000/services/${params.id}`)
+                loader: ({ params }) => fetch(`https://quick-serve-xi.vercel.app/services/${params.id}`)
             },
             {
                 path: 'afterbook/:id',
                 element: <PrivateRoute><Afterbook></Afterbook></PrivateRoute>,
-                loader: ({ params }) => fetch(`http://localhost:3000/services/${params.id}`)
+                loader: ({ params }) => fetch(`https://quick-serve-xi.vercel.app/services/${params.id}`)
             },
             {
                 path: '/bookedservice',
@@ -77,7 +77,7 @@ const router = createBrowserRouter([
             {
                 path: '/todoservice/:email',
                 element: <PrivateRoute><Servicetodo></Servicetodo></PrivateRoute>,
-                loader: ({ params }) => fetch(`http://localhost:3000/todoservice/${params.email}`)
+                loader: ({ params }) => fetch(`https://quick-serve-xi.vercel.app/todoservice/${params.email}`)
             },
         ]
     }

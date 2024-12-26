@@ -9,14 +9,14 @@ export default function Manageservice() {
 const {user} = useContext(AuthContext)
 
 useEffect(()=>{
-  fetch(`http://localhost:3000/services/?email=${user.email}`)
+  fetch(`https://quick-serve-xi.vercel.app/services/?email=${user.email}`)
   .then(res=>res.json())
   .then(data=> setservicess(data))
 
 },[user.email])
 
 const handledelete =(id) =>{
-axios.delete(`http://localhost:3000/services/${id}`)
+axios.delete(`https://quick-serve-xi.vercel.app/services/${id}`)
   .then(res=>{
     console.log(res.data)
     const reamininingservice = services.filter(s=>s._id !==id);

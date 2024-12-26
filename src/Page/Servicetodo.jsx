@@ -11,7 +11,7 @@ export default function Servicetodo() {
     const data = {
       serviceStatus: e.target.value
     }
-    axios.patch(`http://localhost:3000/todoservice/${id}`, (data))
+    axios.patch(`https://quick-serve-xi.vercel.app/todoservice/${id}`, (data))
       .then(res => {
         console.log(res.data)
         if (res.data.modifiedCount > 0) {

@@ -24,7 +24,7 @@ const handleupdate=(e)=>{
     serviceLocation,
     serviceDescription
    }
-   axios.put(`http://localhost:3000/services/${_id}`,(data))
+   axios.put(`https://quick-serve-xi.vercel.app/services/${_id}`,(data))
    .then(res=>{
     console.log(res.data)
     if(res.data. modifiedCount >0){

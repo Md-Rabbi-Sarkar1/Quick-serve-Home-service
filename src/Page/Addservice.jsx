@@ -25,7 +25,7 @@ export default function Addservice() {
     serviceLocation,
     serviceDescription
    }
-   axios.post('http://localhost:3000/addservices',(data))
+   axios.post('https://quick-serve-xi.vercel.app/addservices',(data))
    .then(res=>{
     console.log(res.data)
     if(res.data.insertedId){

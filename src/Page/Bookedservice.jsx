@@ -9,7 +9,7 @@ export default function Bookedservice() {
   const { user } = useContext(AuthContext)
   const axiosSequre = useAxios();
   useEffect(() => {
-    axiosSequre.get(`/bookedservices/${user.email}`, { withCredentials: true })
+    axiosSequre.get(`/bookedservices/${user.email}`,{withCredentials:true})
       .then(res => setservices(res.data))
     console.log(services)
   }, [user.email])

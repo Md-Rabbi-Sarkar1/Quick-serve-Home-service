@@ -34,7 +34,7 @@ export default function Afterbook() {
             serviceStatus:'pending'
         }
         console.log(data)
-        axios.post('http://localhost:3000/bookedservices',(data))
+        axios.post('https://quick-serve-xi.vercel.app/bookedservices',(data))
    .then(res=>{
     console.log(res.data)
     if(res.data.insertedId){
