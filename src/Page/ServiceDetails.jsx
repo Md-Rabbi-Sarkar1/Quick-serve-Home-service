@@ -2,7 +2,7 @@ import React from 'react'
 import { Link, useLoaderData } from 'react-router-dom'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
 export default function ServiceDetails() {
-    const {_id,serviceImage,serviceName,serviceDescription,serviceProviderImage,serviceProviderName,servicePrice} = useLoaderData()
+    const {_id,serviceImage,serviceName,serviceDescription,serviceProviderImage,serviceProviderName,servicePrice,serviceLocation} = useLoaderData()
 
   return (
     <HelmetProvider>
@@ -20,8 +20,9 @@ export default function ServiceDetails() {
     <h2 className="card-title">Service Name: {serviceName}</h2>
     <p>{serviceDescription}</p>
     <p>{servicePrice}</p>
-    <img src={serviceProviderImage} alt="" />
-    <p>{serviceProviderName}</p>
+    <div className='flex items-center'><img className='w-10 mr-2 rounded-lg' src={serviceProviderImage} alt="" />
+    <p>{serviceProviderName}</p></div>
+    <p>Location: {serviceLocation}</p>
     <div className="card-actions justify-end">
       <Link to={`/afterbook/${_id}`}><button className="btn btn-primary">Book Now</button></Link>
     </div>

@@ -18,7 +18,7 @@ export default function Addservice() {
    const data={
     serviceProviderEmail:user.email,
     serviceProviderName:user.displayName,
-    servideProviderImage:user.photoURL,
+    serviceProviderImage:user.photoURL,
     serviceName,
     serviceImage,
     servicePrice,

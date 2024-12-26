@@ -68,9 +68,9 @@ const signGoogle =()=>{
               <a href="#" className="label-text-alt link link-hover">Forgot password?</a>
             </label>
           </div>
-          <div className='flex'>
+          <div className='flex items-center'>
             <p>If you new go to</p>
-            <Link to= '/register'><button className='rounded bg-slate-200 p-1'>Register</button></Link>
+            <Link to= '/register'><button className='rounded btn p-1'>Register</button></Link>
           </div>
           <div className="form-control mt-6">
             <button onClick={signGoogle} className="btn btn-primary">With Google</button>

@@ -81,9 +81,9 @@ const handlesubmit =(e)=>{
               <a href="#" className="label-text-alt link link-hover">Forgot password?</a>
             </label>
           </div>
-          <div className='flex'>
+          <div className='flex items-center'>
             <p>Already have account</p>
-            <Link to= '/login'><button className='rounded bg-slate-200 p-1'>login</button></Link>
+            <Link to= '/login'><button className='rounded btn p-2'>login</button></Link>
           </div>
           <div className="form-control mt-6">
             <button onClick={signGoogle} className="btn btn-primary">With Google</button>

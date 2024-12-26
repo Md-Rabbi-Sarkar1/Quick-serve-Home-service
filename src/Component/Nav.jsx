@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import icon from '../assets/icon1.png'
 import { AuthContext } from '../Provider/AuthProvider';
@@ -6,6 +6,18 @@ import { AuthContext } from '../Provider/AuthProvider';
 
 export default function Nav() {
   const { user, logoutaccount } = useContext(AuthContext)
+  const [theme, setTheme] = useState("light")
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme") || "light";
+    setTheme(savedTheme);
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }, []);
+  const toggleTheme = () => {
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+  };
   const handleLogOut = () => {
     logoutaccount()
       .then(result => console.log(result))
@@ -64,6 +76,11 @@ export default function Nav() {
             </details>
           </li> : ''}
         </ul>
+      </div>
+      <div className="theme-toggle flex items-end">
+        <button onClick={toggleTheme}>
+          {theme === "dark" ? "🌞" : "🌙"}
+        </button>
       </div>
       <div className="navbar-end">
         {user ? <> <button onClick={handleLogOut} className="btn">LogOut</button></> : <><button className="btn mr-2"><Link to='login'>Login</Link></button></>}

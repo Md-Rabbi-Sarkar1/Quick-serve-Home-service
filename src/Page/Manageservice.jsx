@@ -39,7 +39,7 @@ if(res.data.deletedCount >0){
             <meta name='description' content='Beginner friendly page for learning React Helmet.' />
           </Helmet>
     <div>
-     {services.map((s,index)=>    <div key={index}  data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
+     {services.length>0?<>{services.map((s,index)=>    <div key={index}  data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
   <figure>
     <img
       src={s.serviceImage}
@@ -49,14 +49,15 @@ if(res.data.deletedCount >0){
     <h2 className="card-title">Service Name: {s.serviceName}</h2>
     <p>{s.serviceDescription}</p>
     <p>{s.servicePrice}</p>
-    <img src={s.serviceProviderImage} alt="" />
-    <p>{s.erviceProviderName}</p>
+    <div className='flex items-center'><img className='w-10 rounded-lg mr-2' src={s.serviceProviderImage} alt="" />
+    <p >{s.serviceProviderName}</p></div>
+    <p>Location: {s.serviceLocation}</p>
     <div className="card-actions justify-end">
       <Link to={`/updateservice/${s._id}`}><button className="btn btn-primary">Update</button></Link>
       <button onClick={()=>handledelete(s._id)} className="btn btn-primary">Delete</button>
     </div>
   </div>
-</div>)}
+</div>)}</>:<div className='flex flex-col justify-center items-center'><h1 className='text-center my-10'>You Have no service which You add </h1><button className='btn btn-primary w-1/5 mb-5'><Link to='/addservice'>PLZ ADD SERVICE</Link></button></div>}
     </div></HelmetProvider>
   )
 }
