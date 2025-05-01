@@ -7,13 +7,13 @@ export default function Servicetodo() {
   const services = useLoaderData()
   console.log(services)
   const handleStatus = (e, id) => {
-    console.log(e.target.value, id)
+    // console.log(e.target.value, id)
     const data = {
       serviceStatus: e.target.value
     }
     axios.patch(`https://quick-serve-xi.vercel.app/todoservice/${id}`, (data))
       .then(res => {
-        console.log(res.data)
+        // console.log(res.data)
         if (res.data.modifiedCount > 0) {
           Swal.fire({
             position: "top-end",
@@ -31,7 +31,7 @@ export default function Servicetodo() {
         <title>Todo service</title>
         <meta name='description' content='Beginner friendly page for learning React Helmet.' />
       </Helmet>
-      <div>
+      <div className='my-20'>
         {services.length>0 ? <>{services?.map((s, index) => <div key={index} data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
           <figure>
             <img

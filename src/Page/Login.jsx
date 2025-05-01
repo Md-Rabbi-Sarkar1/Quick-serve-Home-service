@@ -15,7 +15,7 @@ const handlesubmit =(e)=>{
   signinwithemail(email,password)
   
   .then( result=>{
-    console.log(result)
+    // console.log(result)
     e.target.reset()
      Navigate('/')
   })
@@ -28,7 +28,7 @@ const handlesubmit =(e)=>{
 const signGoogle =()=>{
   signinwithgoogle()
   .then( result=>{
-    console.log(result)
+    // console.log(result)
     Navigate('/')
   })
   .catch(error=>{

@@ -17,7 +17,7 @@ const handlesubmit =(e)=>{
   
   createuserwithemail(email,password)
   .then( result=>{
-    console.log(result)
+    // console.log(result)
      navigat('/')
   })
   .catch(error=>{
@@ -29,7 +29,7 @@ const handlesubmit =(e)=>{
   const signGoogle =()=>{
     signinwithgoogle()
     .then( result=>{
-      console.log(result)
+      // console.log(result)
       navigat('/')
     })
     .catch(error=>{

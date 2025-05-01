@@ -4,7 +4,7 @@ import icon from '../assets/icon1.png'
 
 export default function Foot() {
   return (
-    <footer className="footer footer-center bg-base-200 text-base-content rounded p-10">
+    <footer className="footer footer-center bg-slate-200 text-base-content rounded p-10">
       <nav>
         <div className="grid grid-flow-col gap-4">
           <a href='https://x.com/home'>

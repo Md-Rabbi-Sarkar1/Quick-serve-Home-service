@@ -15,6 +15,8 @@ import ServiceDetails from '../Page/ServiceDetails'
 import Popularservice from '../Component/Popularservice'
 import Updateservice from '../Page/Updateservice'
 import Afterbook from '../Page/Afterbook'
+import About from '../Page/About'
+import Contact from '../Page/Contact'
 
 
 const router = createBrowserRouter([
@@ -46,6 +48,14 @@ const router = createBrowserRouter([
                 path: '/allservices',
                 element: <Allservices></Allservices>,
                 loader: () => fetch('https://quick-serve-xi.vercel.app/services')
+            },
+            {
+                path:'/about',
+                element:<About></About>
+            },
+            {
+                path:'/contact',
+                element:<Contact></Contact>
             },
             {
                 path: '/services/:id',

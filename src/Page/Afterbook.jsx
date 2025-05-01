@@ -33,10 +33,10 @@ export default function Afterbook() {
             serviceInstruction,
             serviceStatus:'pending'
         }
-        console.log(data)
+        // console.log(data)
         axios.post('https://quick-serve-xi.vercel.app/bookedservices',(data))
    .then(res=>{
-    console.log(res.data)
+    // console.log(res.data)
     if(res.data.insertedId){
         Swal.fire({
             position: "top-end",

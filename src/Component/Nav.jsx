@@ -24,7 +24,7 @@ export default function Nav() {
       .catch(error => console.log(error.messege))
   }
   return (
-    <div className="navbar bg-slate-200">
+    <div className="navbar bg-slate-200 px-10 fixed z-10 top-0">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -46,6 +46,8 @@ export default function Nav() {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow text-black">
             <li><Link to='/'>Home</Link></li>
             <li><Link to='/allservices'>Services</Link></li>
+            <li><Link to='/about'>About</Link></li>
+            <li><Link to='/contact'>Contact</Link></li>
             {user ? <li>
               <button>Dashboard</button>
               <ul className="p-2">
@@ -64,6 +66,8 @@ export default function Nav() {
         <ul className="menu menu-horizontal px-1">
           <li><Link to='/'>Home</Link></li>
           <li><Link to='/allservices'>Services</Link></li>
+          <li><Link to='/about'>About</Link></li>
+          <li><Link to='/contact'>Contact</Link></li>
           {user ? <li>
             <details>
               <summary>Dashboard</summary>

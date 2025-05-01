@@ -1,7 +1,9 @@
 import Popularservice from '../Component/Popularservice'
 import Bannar from '../Component/Bannar'
 import Blogs from '../Component/Blogs'
-import Events from '../Component/Events'
+// import Events from '../Component/Events'
+import StatsOverlay from '../Component/StatsOverLay'
+import Testimonial from '../Component/Testimonial'
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { Helmet, HelmetProvider } from 'react-helmet-async'
@@ -17,8 +19,10 @@ export default function Home() {
 
         <Bannar></Bannar>
         <Popularservice></Popularservice>
-        <Events></Events>
+        
         <Blogs></Blogs>
+        <StatsOverlay></StatsOverlay>
+        <Testimonial></Testimonial>
       </div></HelmetProvider>
   )
 }

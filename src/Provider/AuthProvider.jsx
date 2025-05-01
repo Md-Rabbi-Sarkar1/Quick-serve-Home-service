@@ -40,14 +40,14 @@ export default function AuthProvider({ children }) {
         const user = { email: currentUser.email }
         axios.post('https://quick-serve-xi.vercel.app/jwt', user, { withCredentials: true })
           .then(res => {
-            console.log(res.data)
+            // console.log(res.data)
             setloading(false)
           })
       }
       else {
         axios.post('https://quick-serve-xi.vercel.app/logout', {}, { withCredentials: true })
           .then(res => {
-            console.log(res.data)
+            // console.log(res.data)
             setloading(false)
           })
       }

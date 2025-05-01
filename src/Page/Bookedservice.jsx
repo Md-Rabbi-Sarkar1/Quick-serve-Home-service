@@ -11,7 +11,7 @@ export default function Bookedservice() {
   useEffect(() => {
     axiosSequre.get(`/bookedservices/${user.email}`,{withCredentials:true})
       .then(res => setservices(res.data))
-    console.log(services)
+    // console.log(services)
   }, [user.email])
 
 
@@ -21,7 +21,7 @@ export default function Bookedservice() {
         <title>Booked service</title>
         <meta name='description' content='Beginner friendly page for learning React Helmet.' />
       </Helmet>
-      <div>
+      <div className='my-20'>
         {services.length > 0 ? <>{services?.map((s, index) => <div key={index} data-aos="fade-down" className="card bg-base-100 w-96 shadow-xl mx-auto my-5">
           <figure>
             <img className='no-repeat'

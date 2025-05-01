@@ -18,7 +18,7 @@ export default function useAxios() {
             if (error.status === 401 || error.status === 403) {
                 logoutaccount()
                     .then(() => {
-                        console.log("logged out user")
+                        // console.log("logged out user")
                         nevigate('/login')
                     })
                     .catch(error => console.log(error))
