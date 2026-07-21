@@ -2,7 +2,7 @@
 
 🌟 Overview Quickserve is an on-demand service platform where users can request services and pay a fee for quick and reliable assistance. Whether it's home services, tech support, or professional consultations, Quickserve connects users with service providers seamlessly.
 
-🚀 Live Demo 🔗 Live Project Link
+🚀 Live Demo 🔗 https://jov-hunter.web.app/
 
 🛠️ Technologies Used Frontend Backend Database Authentication Payments Hosting React.js, Next.js Node.js, Express.js MongoDB / PostgreSQL JWT / Firebase Stripe / PayPal Vercel / AWS / DigitalOcean 📌 Core Features ✅ User Dashboard
 
